@@ -20,7 +20,7 @@ To start the GUI run the following command:
 python gui.py
 ```
 
-To run only the preprocessor unit:
+To run only the preprocessing unit:
 
 ```
 python preprocess.py
