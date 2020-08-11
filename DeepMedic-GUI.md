@@ -3,7 +3,7 @@
 Clone the GUI branch from DeepMedic's git repository
 
 ```
-git clone --branch feat-gui https://github.com/deepmedic/deepmedic
+git clone --branch feat-gui https://github.com/deepmedic/deepmedic && cd deepmedic
 ```
 
 Install the required libraries
