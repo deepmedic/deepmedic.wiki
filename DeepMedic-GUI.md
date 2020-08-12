@@ -32,11 +32,12 @@ If you wish to run any of the graphical interfaces over an ssh connection you'll
 ssh user@server -{X,Y}
 ```
 
-Once the GUI is open it should look like this:
+### Running DeepMedic in the GUI
+
+Once the GUI is open using the `python gui.py` command it should look like the following:
 
 <img src="https://i.imgur.com/QbgJzv5.png" alt="DeepMedic GUI" width="450"/>
 
-### Running DeepMedic in the GUI
 
 Running DeepMedic through the GUI is simple and intuitive. 
 
@@ -55,3 +56,33 @@ The configuration creation windows look like the following:
 <img src="https://i.imgur.com/kcBtGor.png" alt="Create Train Config" width="450"/><img src="https://i.imgur.com/mjji6es.png" alt="Create Model Config" width="450"/>
 
 You can use the example configuration files distributed with DeepMedic and adapt them to your needs. You can open/load these files through the menu bar (`File > Open/Load`), or through the shortcuts `Ctrl + O` or `Ctrl + L` (`⌘ + O` and `⌘ + L` on MacOS). Equivalent menu options and shortcuts exist for saving the configuration files.
+
+### Preprocessor GUI
+
+Once the Preprocessor GUI is open using the `python preprocess.py` command it should look like the following:
+
+<img src="https://i.imgur.com/JZNRQpk.png" alt="Preprocess Window" width="450"/>
+
+A key feature of the Preprocessor is the ability to run data checks on the input data, and suggest standard values to preprocess it such that it will be compliant with DeepMedic's input requirements. Inputs should be a csv with the following columns: 
+
+- `Channel_##`, with the file path for channel ##,
+- `Mask` - with the ROI mask file path (optional),
+- `Target` - with the groundtruth target file path (optional),
+- `Id` - with the subject ID (optional).
+
+Clicking the `Run Data Checks` button will run all the checks on the data. Once the check is finished, a detailed text output is shown, with the errors and warning resulting from the analysis, as well as feedback with suggested parameters to correct for these. Further, a new button will appear that will fill all the relevant fields with the standard suggested values. After filling in the output parameters, clicking the `Preprocess` button at the bottom of the page will preprocess and save all the input data. This means that this GUI enables data standardisation at the distance of 3 clicks.
+
+The Preprocessor offers the following customisable preprocessing steps:
+
+- **Orientation Normalisation** to standard radiology view,
+- **Resampling** to any given pixel spacing,
+- **Resizing** at intra- and inter-subject levels via cropping and/or padding,
+- **Recentring** images to a ROI centre of mass,
+- **Data Type Conversion** to most data types (e.g. float32, uint8),
+- **Mask Creation** via upper-/lower-bound thresholding,
+- **Image thresholding** using upper- and/or lower-bounds,
+- **Intensity normalisation** to any to any range.
+
+Additional information regarding every input field can be accessed by hovering the mouse over the information button <img src="https://i.imgur.com/JDf9REj.png" alt="Information Button" width="20"/>.
+
+You can save, load, and edit preprocessing configurations by accessing the menu bar options. Recommended example configurations for some tasks are distributed with DeepMedic, which can easily be loaded and applied to different data. Configurations can also be saved using the `Save Configuration File` button at the end of the form.
