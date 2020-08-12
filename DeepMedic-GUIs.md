@@ -1,3 +1,4 @@
+# Get Started
 ### Installation
 
 Clone the GUI branch from DeepMedic's git repository
@@ -32,6 +33,7 @@ If you wish to run any of the graphical interfaces over an ssh connection you'll
 ssh user@server -{X,Y}
 ```
 
+# The DeepMedic GUI
 ### Running DeepMedic in the GUI
 
 Once the GUI is open using the `python gui.py` command it should look like the following:
@@ -57,7 +59,7 @@ The configuration creation windows look like the following:
 
 You can use the example configuration files distributed with DeepMedic and adapt them to your needs. You can open/load these files through the menu bar (`File > Open/Load`), or through the shortcuts `Ctrl + O` or `Ctrl + L` (`⌘ + O` and `⌘ + L` on MacOS). Equivalent menu options and shortcuts exist for saving the configuration files.
 
-### Preprocessor GUI
+# The Preprocessor GUI
 
 Once the Preprocessor GUI is open using the `python preprocess.py` command it should look like the following:
 
