@@ -83,7 +83,7 @@ The Preprocessor offers the following customisable preprocessing steps:
 - **Data Type Conversion** to most data types (e.g. float32, uint8),
 - **Mask Creation** via upper-/lower-bound thresholding,
 - **Image thresholding** using upper- and/or lower-bounds,
-- **Intensity normalisation** to any to any range.
+- **Intensity normalisation** from any to any range.
 
 Additional information regarding every input field can be accessed by hovering the mouse over the information button <img src="https://i.imgur.com/JDf9REj.png" alt="Information Button" width="20"/>.
 
