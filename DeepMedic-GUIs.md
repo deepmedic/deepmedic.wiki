@@ -51,6 +51,7 @@ Clicking the `Run` button will run DeepMedic with the specified configurations, 
 
 ### Running DeepMedic on a GPU
 
+If you wish to run DeepMedic on a GPU make sure that you have the appropriate [CUDA toolkit](https://developer.nvidia.com/cuda-toolkit) version installed in your system (check which versions are compatible with each Tensorflow version [here](https://www.tensorflow.org/install/source#tested_build_configurations).). Additionally fill the `Device number` field with the GPU number. You can check which GPUs are available in your system by running the `nvidia-smi` command.
 
 ### Creating configuration files using the GUI
 
