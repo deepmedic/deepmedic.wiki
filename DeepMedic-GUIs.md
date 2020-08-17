@@ -33,7 +33,7 @@ If you wish to run any of the graphical interfaces over an ssh connection you'll
 ssh user@server -{X,Y}
 ```
 
-## The DeepMedic GUI
+## Using the DeepMedic GUI
 ### Running DeepMedic in the GUI
 
 Once the GUI is open using the `python gui.py` command it should look like the following:
@@ -61,7 +61,7 @@ The configuration creation windows look like the following:
 
 You can use the example configuration files distributed with DeepMedic and adapt them to your needs. You can open/load these files through the menu bar (`File > Open/Load`), or through the shortcuts `Ctrl + O` or `Ctrl + L` (`⌘ + O` and `⌘ + L` on MacOS). Equivalent menu options and shortcuts exist for saving the configuration files.
 
-## The Preprocessor GUI
+## Using the Preprocessor GUI
 
 Once the Preprocessor GUI is open using the `python preprocess.py` command it should look like the following:
 
@@ -91,7 +91,9 @@ Additional information regarding every input field can be accessed by hovering t
 
 You can save, load, and edit preprocessing configurations by accessing the menu bar options. Recommended example configurations for some tasks are distributed with DeepMedic, which can easily be loaded and applied to different data. Configurations can also be saved using the `Save Configuration File` button at the end of the form.
 
-## Implementation Details
+## GUI Implementation Details
+
+This section is targeted at those who wish to expand and adapt the capabilities of the DeepMedic GUIs, and serves as an introduction to their inner workings.
 
 All graphical interfaces were developed using [PySide2](https://pypi.org/project/PySide2/), the official Python module from the Qt for Python project. 
 
