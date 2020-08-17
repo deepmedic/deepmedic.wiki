@@ -90,3 +90,34 @@ The Preprocessor offers the following customisable preprocessing steps:
 Additional information regarding every input field can be accessed by hovering the mouse over the information button <img src="https://i.imgur.com/JDf9REj.png" alt="Information Button" width="20"/>.
 
 You can save, load, and edit preprocessing configurations by accessing the menu bar options. Recommended example configurations for some tasks are distributed with DeepMedic, which can easily be loaded and applied to different data. Configurations can also be saved using the `Save Configuration File` button at the end of the form.
+
+## Implementation Details
+
+All graphical interfaces were developed using [PySide2](https://pypi.org/project/PySide2/), the official Python module from the Qt for Python project. 
+
+In their essence the GUIs are forms that the user can fill in to define parameters to train DeepMedic models, to use pre-trained models for inference, or preprocess medical imaging data. These then interact with external back-ends to accomplish these tasks.
+
+The UI's classes are defined and setup in the `ui_*.py` files. The data processing is dealt with by the `*_window.py` files.
+
+### The DeepMedic GUI
+
+The main UI has its own class with two key functions, defined in `ui_mainwindow.py`:
+* _setupUi_, which defines the widgets in the UI, and adds them to it;
+* _retranslateUi_, which is called at the end of _setupUi_.
+
+Hitting the `Run DeepMedic` button, starts a process running the `./DeepMedic` command with the parameters in the GUI form.
+
+### The Configuration file creation GUIs
+
+These are created dynamically, from the corresponding `deepmedic/frontEnd/configParsing/*Config.py` file, making use of the `ConfigData` class to accomplish this.
+
+These are based heavily on `ConfigWindow` class (`deepmedic/gui/config_window.py`), as well as the auxiliary functions in `deepmedic/gui/config_utils.py`. The specifics of each GUI are defined within the corresponding `*ConfigWindow` (defined in `deepmedic/gui/*_config_window.py`). The classes defined in `deepmedic/gui/*_config_create.py) include the _setupUi_ function that deals with dynamically creating all the fields. 
+
+To expand the capabilities of the creators, the most straight forward way to achieve this would be to define a new widget that includes that function. The `conv_w` widget type is example of this, as the standard PySide widgets don't include a dictionary input, which `conv_w` allows for, consisting of a dictionary of widgets of any kind.
+
+_Limitations: The current training session configuration file creation GUI does not have the ability to use the augmentation scheme introduced in the `feat-augmentation` branch, as these are not based on hard-coded parameters as every other parameter, but rather dynamically, allowing for new augmentations to easily be added, and for parameters of any kind to be used and parsed._
+
+### The Preprocessor GUI
+
+
+
