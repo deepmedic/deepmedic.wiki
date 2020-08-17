@@ -119,5 +119,13 @@ _Limitations: The current training session configuration file creation GUI does 
 
 ### The Preprocessor GUI
 
+The preprocessor GUI is similar in structure to the config creators, using the `ConfigData` class as a basis to create its forms.]
+
+However, it includes an additional fixed data checking section at the top, and the functions and modules it interacts with are fundamentally different.
+
+Key aspects of the preprocessor are below:
+* It makes use of a new `NiftiImage` class (`deepmedic/dataManagement/nifti_image.py`), which is a wrapper around SimpleITK, and performs all the preprocessing functions;
+* Data checks are performed using the purposely created `deepmedic/dataManagement/data_checks.py` module;
+* The key function in that module is the `data_checks` function, that performs all the checks and outputs the block of text to show the user, and a dictionary of the default settings to normalise and preprocess the analysed data.
 
 
